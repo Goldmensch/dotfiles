@@ -5,4 +5,4 @@ nixos-rebuild switch \
   --accept-flake-config \
   --target-host homie@homeserver \
   --ask-sudo-password \
-  --sudo
+  --sudo 
