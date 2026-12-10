@@ -9,7 +9,6 @@
     parted
 
     discord
-    librepods
 
     htop
     git
