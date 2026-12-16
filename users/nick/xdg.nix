@@ -26,9 +26,9 @@
         "text/calendar" = [ "thunderbird.desktop" ];
 
         # Texteditor
-        "text/plain" = [ "neovim.desktop" ];
-        "text/markdown" = [ "neovim.desktop" ];
-        "text/x-nix" = [ "neovim.desktop" ];
+        "text/plain" = [ "nvim.desktop" ];
+        "text/markdown" = [ "nvim.desktop" ];
+        "text/x-nix" = [ "nvim.desktop" ];
       };
     };
 
