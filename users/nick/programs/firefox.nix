@@ -45,7 +45,7 @@
                 "label": "Cups"
               },
               {
-                "url": "http://192.168.178.168:8123",
+                "url": "http://192.168.168.168:8123",
                 "label": "HomeAssistant"
               },
               {

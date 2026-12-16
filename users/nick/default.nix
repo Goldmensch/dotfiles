@@ -4,6 +4,7 @@
 
     ./packages.nix
     ./programs
+    ./xdg.nix
   ];
 
   home = {
