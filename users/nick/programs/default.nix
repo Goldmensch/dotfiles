@@ -10,6 +10,7 @@
     ../../../modules/home-manager/programs/yazi.nix
     ./kitty.nix
     ../../../modules/home-manager/programs/zsh.nix
+    ./libreoffice.nix
   ];
 
   programs = {

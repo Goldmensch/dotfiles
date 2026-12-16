@@ -8,7 +8,16 @@
     ../../modules/nixos/cosmic
     ../../modules/nixos/printing
     ../../modules/nixos/printing/home_hp_printer.nix
+    ../../modules/nixos/cosmic/apod.nix
   ];
+
+  services.apodWallpaper = {
+    enable = true;
+    user = "nick";
+
+    width = 2560;
+    height = 1440;
+  };
 
   environment.cosmic.excludePackages = with pkgs; [
     cosmic-term # replaced by kitty
