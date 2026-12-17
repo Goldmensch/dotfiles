@@ -645,37 +645,36 @@ in
     };
   };
 
-  config = lib.mkIf cfg.enable {
-    systemd.user.services.apod-wallpaper = {
-      description = "NASA Astronomy Picture of the Day wallpaper";
-      wantedBy = [ "graphical-session.target" ];
+  systemd.user.services.apod-wallpaper = {
+    description = "NASA Astronomy Picture of the Day wallpaper";
 
-      serviceConfig = {
-        Type = "oneshot";
-        ExecStart = "${apodWallpaperScript}/bin/apod-wallpaper";
-        Environment = [
-          "HOME=${cfg.homeDirectory}"
-          "XDG_CONFIG_HOME=${cfg.homeDirectory}/.config"
-          "APOD_WALLPAPER_DIR=${cfg.wallpaperDirectory}"
-        ];
-        NoNewPrivileges = true;
-        PrivateTmp = true;
-        ProtectSystem = "strict";
-        ReadWritePaths = [ cfg.homeDirectory ];
-        UMask = "0077";
-        TimeoutStartSec = "5min";
-      };
+    wantedBy = [ "graphical-session.target" ];
+    after = [ "graphical-session.target" ];
+
+    unitConfig = {
+      StartLimitIntervalSec = "10min";
+      StartLimitBurst = 5;
     };
 
-    systemd.user.timers.apod-wallpaper = {
-      description = "Daily NASA APOD wallpaper update";
-      wantedBy = [ "timers.target" ];
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${apodWallpaperScript}/bin/apod-wallpaper";
 
-      timerConfig = {
-        OnCalendar = "*-*-* 01:00:00";
-        Persistent = true;
-        Unit = "apod-wallpaper.service";
-      };
+      Restart = "on-failure";
+      RestartSec = "20s";
+
+      Environment = [
+        "HOME=${cfg.homeDirectory}"
+        "XDG_CONFIG_HOME=${cfg.homeDirectory}/.config"
+        "APOD_WALLPAPER_DIR=${cfg.wallpaperDirectory}"
+      ];
+
+      NoNewPrivileges = true;
+      PrivateTmp = true;
+      ProtectSystem = "strict";
+      ReadWritePaths = [ cfg.homeDirectory ];
+      UMask = "0077";
+      TimeoutStartSec = "5min";
     };
   };
 }
