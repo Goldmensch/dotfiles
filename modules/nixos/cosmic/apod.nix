@@ -23,6 +23,7 @@ let
       file
       jq
       pythonWithPillow
+      procps
     ];
 
     text = ''
@@ -602,9 +603,12 @@ let
               raise
           print("Updated COSMIC config: " + str(path))
 
+
       print("APOD wallpaper update complete.")
       PY
 
+      echo "Restarting COSMIC wallpaper service..."
+      pkill -x cosmic-bg || true
       echo "Wallpaper updated: $FINAL_WALLPAPER"
     '';
   };
@@ -645,36 +649,38 @@ in
     };
   };
 
-  systemd.user.services.apod-wallpaper = {
-    description = "NASA Astronomy Picture of the Day wallpaper";
+  config = lib.mkIf cfg.enable {
+    systemd.user.services.apod-wallpaper = {
+      description = "NASA Astronomy Picture of the Day wallpaper";
 
-    wantedBy = [ "graphical-session.target" ];
-    after = [ "graphical-session.target" ];
+      wantedBy = [ "graphical-session.target" ];
+      after = [ "graphical-session.target" ];
 
-    unitConfig = {
-      StartLimitIntervalSec = "10min";
-      StartLimitBurst = 5;
-    };
+      unitConfig = {
+        StartLimitIntervalSec = "10min";
+        StartLimitBurst = 5;
+      };
 
-    serviceConfig = {
-      Type = "oneshot";
-      ExecStart = "${apodWallpaperScript}/bin/apod-wallpaper";
+      serviceConfig = {
+        Type = "oneshot";
+        ExecStart = "${apodWallpaperScript}/bin/apod-wallpaper";
 
-      Restart = "on-failure";
-      RestartSec = "20s";
+        Restart = "on-failure";
+        RestartSec = "20s";
 
-      Environment = [
-        "HOME=${cfg.homeDirectory}"
-        "XDG_CONFIG_HOME=${cfg.homeDirectory}/.config"
-        "APOD_WALLPAPER_DIR=${cfg.wallpaperDirectory}"
-      ];
+        Environment = [
+          "HOME=${cfg.homeDirectory}"
+          "XDG_CONFIG_HOME=${cfg.homeDirectory}/.config"
+          "APOD_WALLPAPER_DIR=${cfg.wallpaperDirectory}"
+        ];
 
-      NoNewPrivileges = true;
-      PrivateTmp = true;
-      ProtectSystem = "strict";
-      ReadWritePaths = [ cfg.homeDirectory ];
-      UMask = "0077";
-      TimeoutStartSec = "5min";
+        NoNewPrivileges = true;
+        PrivateTmp = true;
+        ProtectSystem = "strict";
+        ReadWritePaths = [ cfg.homeDirectory ];
+        UMask = "0077";
+        TimeoutStartSec = "5min";
+      };
     };
   };
 }
