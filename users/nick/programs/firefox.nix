@@ -29,8 +29,8 @@
                 "label": "YouTube"
               },
               {
-                "url": "https://www.icloud.com/",
-                "label": "icloud"
+                "url": "http://paperless.homeserver",
+                "label": "Paperless (lokal)"
               },
               {
                 "url": "https://github.com/",
@@ -45,7 +45,7 @@
                 "label": "Cups"
               },
               {
-                "url": "http://192.168.168.168:8123",
+                "url": "http://hm.homeserver",
                 "label": "HomeAssistant"
               },
               {

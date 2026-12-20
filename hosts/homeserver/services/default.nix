@@ -4,7 +4,10 @@
     ./matter-server.nix
     ./mosquitto.nix
     ./zigbee2mqtt.nix
-    ./home_assistant
+    ./paperless-ngx.nix
+    ./caddy.nix
+    ./dnsmasq.nix
     ./samba.nix
+    ./home_assistant
   ];
 }

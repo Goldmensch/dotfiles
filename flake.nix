@@ -99,6 +99,7 @@
           modules = [
             hm-conf
             nur-conf
+            agenix-conf
           ]
           ++ modules;
         };
@@ -127,6 +128,7 @@
         in
         {
           x86_64-linux.default = pkgs.mkShell {
+            AGENIX_RULES = "/home/nick/dotfiles/secrets/secrets.nix";
             name = "dotfiles";
             packages =
               with pkgs;
@@ -147,7 +149,6 @@
         # main pc
         computhor = personal-system {
           modules = [
-            agenix.nixosModules.default
             ./hosts/personal/computhor
           ];
         };
@@ -155,7 +156,6 @@
         # laptop
         roberto = personal-system {
           modules = [
-            agenix.nixosModules.default
             ./hosts/personal/roberto
           ];
         };
@@ -176,8 +176,8 @@
                 raspberry-pi-4.base
                 raspberry-pi-4.bluetooth
 
-                agenix.nixosModules.default
                 disko.nixosModules.disko
+                agenix-conf
 
                 ./hosts/homeserver
                 hm-conf

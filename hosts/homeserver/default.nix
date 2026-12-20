@@ -20,7 +20,14 @@
     hostName = "homeserver";
 
     useNetworkd = true;
-    firewall.allowedUDPPorts = [ 5353 ];
+    firewall.allowedUDPPorts = [
+      5353
+      53
+    ];
+    firewall.allowedTCPPorts = [
+      53
+      80
+    ];
   };
 
   systemd.network.networks = {

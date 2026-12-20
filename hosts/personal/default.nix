@@ -12,6 +12,10 @@
     ../../modules/nixos/networkshare-home
   ];
 
+  age.identityPaths = [
+    "/etc/ssh/ssh_host_ed25519_key"
+  ];
+
   services.apodWallpaper = {
     enable = true;
     user = "nick";

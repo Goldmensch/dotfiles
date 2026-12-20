@@ -9,6 +9,7 @@
   # Freigabeverzeichnis mit passenden Rechten erstellen
   systemd.tmpfiles.rules = [
     "d /srv/share 2770 homie fileshare -"
+    "d /srv/share/scans 2770 homie fileshare -"
   ];
 
   services.samba = {
@@ -25,7 +26,7 @@
         "server string" = "homeserver";
         "netbios name" = "HOMESERVER";
         security = "user";
-        "server min protocol" = "SMB2_10";
+        "server min protocol" = "SMB2_02";
         "map to guest" = "never";
       };
 

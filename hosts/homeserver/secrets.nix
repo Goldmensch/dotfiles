@@ -27,5 +27,17 @@ in
       owner = "homie";
       mode = r-mode;
     };
+
+    paperless-admin-pw = {
+      file = base + "/paperless-admin-pw.age";
+      owner = "paperless";
+      mode = r-mode;
+    };
+
+    paperless-admin-mail = {
+      file = base + "/paperless-admin-mail.age";
+      owner = "paperless";
+      mode = r-mode;
+    };
   };
 }

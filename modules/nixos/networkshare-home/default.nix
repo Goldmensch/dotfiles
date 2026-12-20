@@ -6,7 +6,7 @@
   ];
 
   age.secrets.samba-credentials = {
-    file = ../../secrets/homeserver/samba-pw.age;
+    file = ../../../secrets/homeserver/samba-pw.age;
     mode = "0400";
   };
 

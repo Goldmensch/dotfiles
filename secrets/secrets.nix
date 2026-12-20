@@ -13,4 +13,6 @@ in
   "homeserver/cloudflared-token.age".publicKeys = homeserver-rec;
   "homeserver/samba-pw.age".publicKeys = homeserver-rec ++ [ computhor ];
   "homeserver/restic-pw.age".publicKeys = homeserver-rec;
+  "homeserver/paperless-admin-pw.age".publicKeys = homeserver-rec;
+  "homeserver/paperless-admin-mail.age".publicKeys = homeserver-rec;
 }
