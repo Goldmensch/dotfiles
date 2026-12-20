@@ -3,7 +3,9 @@
     ../../modules/nixos/base/flake_lix.nix
     ../../modules/users/homie.nix
     ../../modules/nixos/reboot
-    ./disko_ssd.nix
+    ./storage/disko_ssd.nix
+    ./storage/disko_hdd.nix
+    ./storage/backup.nix
     ../../modules/nixos/locale/de_DE.nix
     ./services
     ./secrets.nix

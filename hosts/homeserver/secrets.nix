@@ -15,5 +15,11 @@ in
       owner = "cloudflared";
       mode = r-mode;
     };
+
+    restic-pw = {
+      file = base + "/restic-pw.age";
+      owner = "root";
+      mode = r-mode;
+    };
   };
 }

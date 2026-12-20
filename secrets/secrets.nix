@@ -8,6 +8,7 @@ let
   ];
 in
 {
-  "homeserver/mosquitto-hass-pw.age".publicKeys = homeserver-rec;
+  "homeserver/mosquitto-hass-pw.yaml.age".publicKeys = homeserver-rec;
   "homeserver/cloudflared-token.age".publicKeys = homeserver-rec;
+  "homeserver/restic-pw.age".publicKeys = homeserver-rec;
 }
