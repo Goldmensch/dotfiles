@@ -9,6 +9,7 @@
     ../../modules/nixos/printing
     ../../modules/nixos/printing/home_hp_printer.nix
     ../../modules/nixos/cosmic/apod.nix
+    ../../modules/nixos/networkshare-home
   ];
 
   services.apodWallpaper = {

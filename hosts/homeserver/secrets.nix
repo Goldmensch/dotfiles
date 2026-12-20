@@ -21,5 +21,11 @@ in
       owner = "root";
       mode = r-mode;
     };
+
+    samba-pw = {
+      file = base + "/samba-pw.age";
+      owner = "homie";
+      mode = r-mode;
+    };
   };
 }

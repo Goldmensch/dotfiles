@@ -144,13 +144,20 @@
 
       nixosConfigurations = {
         # main pc
+        # main pc
         computhor = personal-system {
-          modules = [ ./hosts/personal/computhor ];
+          modules = [
+            agenix.nixosModules.default
+            ./hosts/personal/computhor
+          ];
         };
 
         # laptop
         roberto = personal-system {
-          modules = [ ./hosts/personal/roberto ];
+          modules = [
+            agenix.nixosModules.default
+            ./hosts/personal/roberto
+          ];
         };
 
         # pi4 home server

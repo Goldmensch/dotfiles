@@ -1,5 +1,6 @@
 {
   programs.gpg = {
+    scdaemonSettings.disable-ccid = true;
     enable = true;
     publicKeys = [
       {

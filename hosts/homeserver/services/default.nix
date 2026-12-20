@@ -5,5 +5,6 @@
     ./mosquitto.nix
     ./zigbee2mqtt.nix
     ./home_assistant
+    ./samba.nix
   ];
 }
