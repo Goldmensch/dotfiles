@@ -15,4 +15,5 @@ in
   "homeserver/restic-pw.age".publicKeys = homeserver-rec;
   "homeserver/paperless-admin-pw.age".publicKeys = homeserver-rec;
   "homeserver/paperless-admin-mail.age".publicKeys = homeserver-rec;
+  "homeserver/paperless-groq.env.age".publicKeys = homeserver-rec;
 }

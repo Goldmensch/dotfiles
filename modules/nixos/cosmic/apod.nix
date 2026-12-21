@@ -608,7 +608,8 @@ let
       PY
 
       echo "Restarting COSMIC wallpaper service..."
-      pkill -x cosmic-bg || true
+      sleep 10
+      pkill cosmic-bg || true
       echo "Wallpaper updated: $FINAL_WALLPAPER"
     '';
   };

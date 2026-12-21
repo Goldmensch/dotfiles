@@ -89,7 +89,7 @@ in
         use_x_forwarded_for = true;
         trusted_proxies = [
           "127.0.0.1"
-          "192.168.178.168"
+          "192.168.168.168"
         ];
       };
 

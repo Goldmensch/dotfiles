@@ -39,5 +39,11 @@ in
       owner = "paperless";
       mode = r-mode;
     };
+
+    "paperless-groq.env" = {
+      file = base + "/paperless-groq.env.age";
+      owner = "paperless";
+      mode = r-mode;
+    };
   };
 }
