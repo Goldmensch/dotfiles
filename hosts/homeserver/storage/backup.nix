@@ -45,9 +45,9 @@ in
       "--keep-last 7"
     ];
 
-    # Jeden Tag um 04:00 Uhr
+    # Jeden Tag um 02:00 Uhr
     timerConfig = {
-      OnCalendar = "*-*-* 04:00";
+      OnCalendar = "*-*-* 02:00";
       Persistent = true;
     };
 
