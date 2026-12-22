@@ -6,7 +6,7 @@
     settings = {
       # Nur am Ethernet-Interface lauschen
       interface = "end0";
-      bind-interfaces = true;
+      bind-dynamic = true;
 
       # Upstream-DNS: FRITZ!Box
       no-resolv = true;
