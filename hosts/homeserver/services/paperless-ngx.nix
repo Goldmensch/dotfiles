@@ -33,7 +33,6 @@
       PAPERLESS_AI_LLM_BACKEND = "openai-like";
       PAPERLESS_AI_LLM_ENDPOINT = "https://api.groq.com/openai/v1";
       PAPERLESS_AI_LLM_MODEL = "qwen/qwen3.8-27b";
-      PAPERLESS_AI_LLM_OUTPUT_LANGUAGE = "German";
       PAPERLESS_AI_LLM_REQUEST_TIMEOUT = 120;
     };
   };
