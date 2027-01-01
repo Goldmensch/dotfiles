@@ -7,6 +7,7 @@
     thunderbird
 
     parted
+    bitwarden-desktop
 
     discord
 

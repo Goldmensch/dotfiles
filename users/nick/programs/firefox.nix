@@ -45,7 +45,11 @@
                 "label": "Cups"
               },
               {
+<<<<<<< HEAD
                 "url": "http://hm.homeserver",
+=======
+                "url": "http://192.168.168.168:8123",
+>>>>>>> e6452bc (Things)
                 "label": "HomeAssistant"
               },
               {

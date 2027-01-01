@@ -4,7 +4,7 @@
       {
         name = "HP_Color_LaserJet";
         location = "home";
-        deviceUri = "ipp://192.168.178.28/ipp";
+        deviceUri = "ipp://192.168.168.35/ipp";
         model = "everywhere";
       }
     ];

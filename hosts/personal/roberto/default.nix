@@ -1,6 +1,7 @@
 {
   imports = [
     ../../../modules/nixos/bootloader/limine_secure.nix
+    ../../../modules/nixos/fingerprint
     ../default.nix
     ./hardware.nix
   ];
