@@ -22,17 +22,14 @@
     useNetworkd = true;
     firewall.allowedUDPPorts = [
       5353
-<<<<<<< HEAD
       53
     ];
     firewall.allowedTCPPorts = [
       53
       80
-=======
       # tuya discovery
       6666
       6667
->>>>>>> e6452bc (Things)
     ];
   };
 
