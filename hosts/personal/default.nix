@@ -14,6 +14,7 @@
 
   age.identityPaths = [
     "/etc/ssh/ssh_host_ed25519_key"
+    "/home/nick/.ssh/id_ed25519"
   ];
 
   services.apodWallpaper = {
